@@ -2759,6 +2759,10 @@
     .pm2-way .pm2-way-btn { margin-top: auto; display: block; width: 100%; text-align: center; box-sizing: border-box; padding-top: 12px; padding-bottom: 12px; font-size: 15px; }
     .pm2-way > :nth-last-child(2) { margin-bottom: 18px; }
     .pm2-way-notes { margin-top: 12px; }
+    /* 12/23 オンライン枠の空きにアイジャパンオンラインのロゴ（PCだけ。スマホは縦並びで空きが出ないので出さない） */
+    .pm2-way-logo { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px 0; }
+    .pm2-way-logo img { width: 200px; max-width: 70%; height: auto; display: block; }
+    @media (max-width: 767px) { .pm2-way-logo { display: none; } }
     .pm2-way .pm2-lens-store { margin: 12px 0 14px; }
     /* 店名の途中で折り返さない（深谷上柴西店・八千代台ユアエルム店など） */
     .prod-modal-store .store-name-link { white-space: nowrap; }
@@ -4779,6 +4783,7 @@
         },
         storeWay: 'クリップオン式フレームをお持ちのうえ、お近くのアイメガネ店舗へお越しください。レンズの度数は店頭で測定します。お使いのメガネに合わせて作ることもできます。単焦点・遠近両用どちらも承ります。<br><span class="pm2-note">※本庄南大通り店を除く全37店舗</span>',
         onlineWay: 'アイジャパンオンラインで、度付きレンズをご注文いただけます。<br>詳しくはアイジャパンオンラインをご確認ください。',
+        onlineLogo: true,
         waysNote: '※度付きレンズは特注品のため、ご注文後のキャンセル・返品はお受けできません。',
       },
       lensHTML: `
@@ -5040,6 +5045,7 @@
           },
           storeWay: '<span class="pm2-sw"><strong>本体と一緒に</strong><span class="nw">南浦和店</span>・<span class="nw">宇都宮錦店</span>・<span class="nw">八千代台ユアエルム店</span>で、SABERAのご購入時に度付きレンズでお作りできます。</span><span class="pm2-sw"><strong>レンズ交換のみ</strong>お持ちのSABERAを、全37店舗で度付きレンズに交換できます。<br><span class="pm2-note">※本庄南大通り店を除く</span></span><span class="pm2-sw pm2-sw-note">レンズの度数は店頭で測定します。お使いのメガネに合わせて作ることもできます。どちらも単焦点・遠近両用に対応しています。</span>',
           onlineWay: 'アイジャパンオンラインで、本体・度付きレンズをご注文いただけます。<br>詳しくはアイジャパンオンラインをご確認ください。',
+          onlineLogo: true,
           waysNote: '※度付きレンズは特注品のため、ご注文後のキャンセル・返品はお受けできません。',
         },
       },
@@ -5354,7 +5360,7 @@
         <p class="pm2-ttl">ご注文方法</p>
         <div class="pm2-ways">
           ${p.storeWay ? `<div class="pm2-way"><p class="pm2-way-ttl">店舗で注文する</p><p>${p.storeWay}</p>${storeBtn}</div>` : ''}
-          ${online ? `<div class="pm2-way"><p class="pm2-way-ttl">オンラインで注文する</p>${online}${p.onlineNotes ? `<div class="pm2-way-notes">${p.onlineNotes.map(n => `<p class="pm2-note">${n}</p>`).join('')}</div>` : ''}${onlineBtn}</div>` : ''}
+          ${online ? `<div class="pm2-way"><p class="pm2-way-ttl">オンラインで注文する</p>${online}${p.onlineNotes ? `<div class="pm2-way-notes">${p.onlineNotes.map(n => `<p class="pm2-note">${n}</p>`).join('')}</div>` : ''}${p.onlineLogo ? `<div class="pm2-way-logo"><img src="logo_aijapanonline02.png" alt="アイジャパンオンライン"></div>` : ''}${onlineBtn}</div>` : ''}
         </div>
         ${waysNotes.map((n, i) => `<p class="pm2-note" style="margin-top:${i ? 2 : 12}px;">${n}</p>`).join('')}
       </div>` : '';
